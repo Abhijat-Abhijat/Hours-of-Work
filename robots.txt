@@ -1,0 +1,8 @@
+# GitHub Pages: crawlers only read robots.txt at the site root (abhijat-abhijat.github.io/robots.txt), so this file
+# matters once the site moves to its own domain. Submit the sitemap in Google Search Console meanwhile.
+User-agent: *
+Allow: /
+Disallow: /Hours-of-Work/render/
+Disallow: /Hours-of-Work/launch/
+
+Sitemap: https://abhijat-abhijat.github.io/Hours-of-Work/sitemap.xml

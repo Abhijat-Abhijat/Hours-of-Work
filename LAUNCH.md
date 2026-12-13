@@ -11,8 +11,10 @@ Work through the steps in order. Product Hunt's form limits change from time to 
 3. In `index.html`, make two changes:
    - Change `og:image` to the full address: `https://YOURDOMAIN/img/og.png`. Link previews on X, LinkedIn and WhatsApp ignore relative paths.
    - Replace the commented-out canonical link with `<link rel="canonical" href="https://YOURDOMAIN/">`.
-4. Change `hello@hoursofwork.example` to a real email address in two places: the footer and the questions section.
-5. Optional: turn on Cloudflare Web Analytics. It sets no cookies, and your pay still never leaves the browser, so the page's privacy promise stays true.
+4. Replace `YOURDOMAIN` in `robots.txt` and `sitemap.xml` with your domain.
+5. After it's live, add the site to Google Search Console (free) and submit `https://YOURDOMAIN/sitemap.xml`. Then check it in Google's Rich Results Test: it should find the web app and the six questions.
+6. ~~Change the placeholder email~~ Done: the page uses abhijat.tech@gmail.com.
+7. Optional: turn on Cloudflare Web Analytics. It sets no cookies, and your pay still never leaves the browser, so the page's privacy promise stays true.
 
 ## Step 2. Test it like a stranger (20 minutes)
 
