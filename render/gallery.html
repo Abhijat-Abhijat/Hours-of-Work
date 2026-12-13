@@ -1,0 +1,31 @@
+<!doctype html>
+<!-- Product Hunt gallery images, 1270x760. Screenshot this page with ?n=2..5 at 1270x760 (thumb: ?n=t at 240x240). -->
+<html><head><meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..600&display=swap" rel="stylesheet">
+<style>
+  html,body{margin:0;width:1270px;height:760px;overflow:hidden;font-family:"Mona Sans",sans-serif}
+  .s{position:relative;width:1270px;height:760px;background:#eef7f2;color:#111412;overflow:hidden}
+  .s.dark{background:#0b0f0d;color:#eef3f0}
+  h1{position:absolute;left:64px;top:56px;margin:0;font-weight:500;font-stretch:125%;font-size:54px;line-height:1;letter-spacing:-.04em;max-width:760px}
+  p{position:absolute;left:64px;top:186px;margin:0;font-size:22px;color:#5d6661;max-width:520px;line-height:1.4}
+  .dark p{color:#9aa6a0}
+  .shot{position:absolute;border-radius:18px;overflow:hidden;box-shadow:0 40px 80px -30px rgb(17 40 29/.45),0 0 0 1px rgb(17 40 29/.08)}
+  .shot img{display:block;width:100%}
+  .wide{left:64px;right:64px;top:270px;height:560px}
+  .ph{width:300px;top:120px;border-radius:34px;box-shadow:0 40px 80px -30px rgb(17 40 29/.5),0 0 0 8px #111412}
+  .t{width:240px;height:240px;position:relative;overflow:hidden;background:#fff}
+  .t img{position:absolute;width:820px;left:-290px;top:-110px}
+  .t svg{position:absolute;left:70px;top:70px;width:100px;height:100px;filter:drop-shadow(0 4px 14px rgb(14 58 38/.45))}
+</style></head><body>
+<script>
+const n = new URLSearchParams(location.search).get('n'), L = '../launch/';
+const pages = {
+  '2': `<div class="s"><h1>Your pay stays in your browser</h1><p>No sign-up, no account. Your hours fill in as glass beads, one per hour.</p><div class="shot wide"><img src="${L}shot-beads.png"></div></div>`,
+  '3': `<div class="s dark"><h1>Light and dark, with live 3D glass</h1><p>The glass sways slowly in real time, and your answer is set huge over it.</p><div class="shot wide"><img src="${L}shot-herodark.png"></div></div>`,
+  '4': `<div class="s"><h1>Made for checking a price on your phone</h1><p>Pay once, then just the price. Share the result with a friend.</p><div class="shot ph" style="left:640px"><img src="${L}shot-phone.png"></div><div class="shot ph" style="left:900px;top:200px"><img src="${L}shot-phonedark.png"></div></div>`,
+  '5': `<div class="s dark"><h1>Any currency, any pay period</h1><p>Paid by the hour, day, week, month or year. The maths is shown with your own numbers.</p><div class="shot wide"><img src="${L}shot-how.png"></div></div>`,
+  't': `<div class="t"><img src="../img/glass-hero.webp"><svg viewBox="0 0 24 24"><rect x="4" y="1.75" width="16" height="2.75" rx="1.375" fill="#fff"/><rect x="4" y="19.5" width="16" height="2.75" rx="1.375" fill="#fff"/><path d="M6.6 4.5C6.6 9 11 10.4 11 12s-4.4 3-4.4 7.5h10.8C17.4 15 13 13.6 13 12s4.4-3 4.4-7.5z" fill="rgba(255,255,255,.25)" stroke="#fff" stroke-width="1.3" stroke-linejoin="round"/><path d="M8.9 7.6h6.2c-.9 1.9-2.4 2.9-3.1 3.9-.7-1-2.2-2-3.1-3.9z" fill="#fff"/><path d="M8.1 19.5c.9-2.4 2.6-3.6 3.9-3.8 1.3.2 3 1.4 3.9 3.8z" fill="#fff"/></svg></div>`,
+};
+document.body.innerHTML = pages[n] || '';
+</script>
+</body></html>

@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hours of Work: a price calculator that counts in hours</title>
+<meta name="description" content="Type your take-home pay once, then any price, and see how many hours, days or weeks of work it costs. Free, no sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Hours of Work: a price calculator that counts in hours">
+<meta property="og:description" content="See how many hours of your work any price costs. Your pay stays in your browser.">
+<meta property="og:image" content="img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b0f0d" media="(prefers-color-scheme: dark)">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..600&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/glass-hero.webp">
+<script>(function(){try{var t=localStorage.getItem("hours-of-work.theme")}catch(e){}document.documentElement.dataset.theme=t||(matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light")})()</script>
+<link rel="stylesheet" href="tokens.css">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="nav">
+  <div class="wrap nav__bar">
+    <a class="logo" href="#top" aria-label="Hours of Work, home">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="1.75" width="16" height="2.75" rx="1.375" fill="currentColor"/><rect x="4" y="19.5" width="16" height="2.75" rx="1.375" fill="currentColor"/><path d="M6.6 4.5C6.6 9 11 10.4 11 12s-4.4 3-4.4 7.5h10.8C17.4 15 13 13.6 13 12s4.4-3 4.4-7.5z" fill="#dcefe5" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/><path d="M8.9 7.6h6.2c-.9 1.9-2.4 2.9-3.1 3.9-.7-1-2.2-2-3.1-3.9z" fill="#2a7553"/><path d="M8.1 19.5c.9-2.4 2.6-3.6 3.9-3.8 1.3.2 3 1.4 3.9 3.8z" fill="#2a7553"/></svg>
+      <span><b>Hours of Work</b><small>Price calculator</small></span>
+    </a>
+    <nav class="nav__group" aria-label="Main">
+      <a href="#hours">Result</a>
+      <a href="#how">How it works</a>
+      <a href="#faq">Questions</a>
+    </nav>
+    <button class="theme" type="button" id="theme" aria-label="Switch to dark theme"><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button>
+    <a class="btn btn--primary" href="#calc">See your hours<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero" aria-labelledby="hero-h">
+    <div class="hero__art"><img class="for-light" src="img/glass-hero.webp" alt="" width="2400" height="1260" fetchpriority="high"><img class="for-dark" src="img/glass-hero-dark.webp" alt="" width="2400" height="1260" loading="lazy"></div>
+    <h1 class="sr-only" id="hero-h">Hours of Work, a price calculator that counts in hours</h1>
+    <div class="hero__stage">
+      <div id="empty">
+        <p class="display hero__word" aria-hidden="true">hours</p>
+        <p class="hero__sub">Any price, counted in hours of your work.</p>
+      </div>
+      <div id="result" hidden>
+        <p class="hero__for" id="cardFor">It costs you</p>
+        <p class="display hero__word big" id="big" aria-hidden="true"></p>
+        <p class="hero__sub" id="sub"></p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <div class="hero__tools"><button class="glass-pause" type="button" id="glassPause" aria-pressed="false" hidden><svg class="i-pause" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.5v9M11 3.5v9" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><svg class="i-play" viewBox="0 0 16 16" aria-hidden="true"><path d="M5 3.2v9.6L12.5 8z" fill="currentColor"/></svg><span class="lbl-pause">Pause motion</span><span class="lbl-play">Play motion</span></button></div>
+      <form class="calc" id="calc" onsubmit="return false" aria-label="Calculator">
+        <p class="calc__shared" id="shared" hidden></p>
+        <div>
+          <div class="calc__label">Your pay <span class="chip" id="savedChip" hidden>Saved on this device</span></div>
+          <p class="calc__sentence">
+            I take home
+            <label class="sr-only" for="pay">Pay amount</label>
+            <input id="pay" class="num" type="number" inputmode="decimal" min="0" step="any" placeholder="pay">
+            <label class="sr-only" for="cur">Currency</label>
+            <select id="cur"></select>
+            a
+            <label class="sr-only" for="period">Pay period</label>
+            <select id="period"><option value="hour">hour</option><option value="day">day</option><option value="week">week</option><option value="month" selected>month</option><option value="year">year</option></select>
+            for
+            <label class="sr-only" for="hpw">Hours a week</label>
+            <input id="hpw" class="num short" type="number" inputmode="decimal" min="1" max="168" step="any" value="40">
+            hours a week over
+            <label class="sr-only" for="dpw">Days worked a week (optional)</label>
+            <input id="dpw" class="num short" type="number" inputmode="decimal" min="1" max="7" step="0.5" placeholder="5">
+            days.
+          </p>
+        </div>
+        <div>
+          <label class="calc__label" for="price">What does it cost?</label>
+          <div class="calc__price"><span class="calc__sym" id="sym" aria-hidden="true">$</span><input id="price" type="number" inputmode="decimal" min="0" step="any" placeholder="0"></div>
+          <label class="sr-only" for="item">What is it? (optional)</label>
+          <input id="item" type="text" maxlength="60" placeholder="What is it? (optional)" autocomplete="off">
+        </div>
+        <div class="calc__foot">
+          <p class="calc__hint" id="hint" role="status">Use take-home pay for the truest answer. It stays in this browser.</p>
+          <div class="calc__go">
+          <button class="btn btn--primary" type="button" id="share" hidden disabled>Share result</button>
+          <button class="btn btn--ghost" type="button" id="copy" disabled>Copy result</button>
+          <button class="btn btn--ghost" type="button" id="saveImg" disabled>Save image</button>
+          </div>
+        </div>
+      </form>
+    </div>
+    <p class="sr-only" id="said" aria-live="polite"></p>
+  </section>
+
+  <section class="section" id="hours" aria-labelledby="result-h">
+    <div class="wrap">
+      <div class="section__head">
+        <h2 id="result-h">Where your hours go</h2>
+        <p class="lead">Each square is a piece of your working week. Big prices switch to days, months or years so they still fit.</p>
+      </div>
+      <p class="detail__empty" id="detailEmpty">Type a price above and your hours fill in here.</p>
+      <div class="detail" id="detail" hidden>
+        <div class="detail__text">
+          <p class="detail__sentence" id="detailSentence"></p>
+          <p class="muted" id="rate"></p>
+          <p class="muted" id="toast" role="status"></p>
+        </div>
+        <div class="grid-card">
+          <div class="cells" id="grid" aria-hidden="true"></div>
+          <p class="legend" id="legend"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section how" id="how" aria-labelledby="how-h">
+    <div class="wrap">
+      <div class="how__top">
+        <div class="how__text">
+          <h2 id="how-h">Your pay, divided by the hours it pays for</h2>
+          <p class="equation" id="eq"><span id="eqPay">$5,000</span> <span class="op">÷</span> <span id="eqHours">173.3 h</span> <span class="op">=</span> <span class="res" id="eqRate">$28.85 an hour</span><small id="eqNote">A month at 40 hours a week is 173.3 paid hours: 52 weeks of 40 hours, over 12 months.</small></p>
+        </div>
+        <figure class="how__fig"><img class="for-light" src="img/glass-macro.webp" alt="" width="1200" height="1500" loading="lazy"><img class="for-dark" src="img/glass-macro-dark.webp" alt="" width="1200" height="1500" loading="lazy"></figure>
+      </div>
+      <div class="points">
+        <div class="point"><h3>Your pay stays here</h3><p>It's saved in this browser only. No account, and nothing is sent to a server.</p></div>
+        <div class="point"><h3>Links share the price, not your pay</h3><p>A friend who opens your link sees the hours from their own pay.</p></div>
+        <div class="point"><h3>Any currency, any pay period</h3><p>Paid by the hour, day, week, month or year, in the currency you use.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="faq" aria-labelledby="faq-h">
+    <div class="wrap faq">
+      <div><h2 id="faq-h">Questions</h2></div>
+      <dl>
+        <dt>Is my pay sent anywhere?</dt><dd>No. It's saved in this browser only, and the page has no account or server to send it to.</dd>
+        <dt>Should I use gross or take-home pay?</dt><dd>Take-home. It's the money you spend, so the hours match what a purchase costs you.</dd>
+        <dt>Are holidays counted?</dt><dd>Yes, as paid time: a year is 52 paid weeks. If you're paid only for the weeks you work, your real number is a little higher.</dd>
+        <dt>My friend uses another currency. What then?</dt><dd>The page asks them to type the price in their own currency. There are no exchange rates yet.</dd>
+        <dt>Does it cost anything?</dt><dd>No. It's free, with no sign-up and nothing to install.</dd>
+      </dl>
+    </div>
+  </section>
+</main>
+
+<footer class="footer" id="contact">
+  <div class="wrap">
+    <div class="footer__top">
+      <h2>See what your next buy costs in hours</h2>
+      <a class="btn btn--primary" href="#calc">See your hours<svg viewBox="0 0 14 14" aria-hidden="true"><path d="M1 7h11M8 3l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+    </div>
+    <p class="footer__word" aria-hidden="true">Hours of Work</p>
+    <div class="footer__legal">
+      <span>&copy; 2026 Hours of Work. Your pay never leaves this browser.</span>
+      <nav aria-label="Footer"><a href="#hours">Result</a><a href="#how">How it works</a><a href="#faq">Questions</a><a href="mailto:hello@hoursofwork.example">Email us</a></nav>
+    </div>
+  </div>
+</footer>
+
+<script src="calc.js"></script>
+<script src="app.js"></script>
+<script src="glass-live.js"></script>
+</body>
+</html>
