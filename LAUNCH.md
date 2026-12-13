@@ -20,7 +20,7 @@ On your phone **and** a laptop, using the live address:
 
 - [ ] Fill in your pay, type a price, and see the hours.
 - [ ] Reload the page: your pay should still be there.
-- [ ] Press **Share result** on your phone and send it to yourself on WhatsApp. Open the link: it should show the item and price, not your pay.
+- [ ] Press **Share result** on your phone and send it to yourself on WhatsApp. Open it in a private window: it should show your hours over the glass and the price, and never your pay.
 - [ ] Press **Save image**: a 1080×1350 card should download or open the share sheet. This hasn't been tested on a hosted page yet, so check it carefully.
 - [ ] Switch to dark mode, then reload: it should stay dark.
 - [ ] Check that the glass moves smoothly and the phone doesn't get warm. If it does, ask Claude to show only the still image on phones.
@@ -45,7 +45,7 @@ On your phone **and** a laptop, using the live address:
 
 **Description** (260 characters at most):
 
-> Type your take-home pay once, then any price. Hours of Work shows how many hours, days or weeks of your life it costs, with your result set over live 3D glass. Your pay never leaves your browser, and shared links show the price, not your pay. Free, no sign-up.
+> Type your take-home pay once, then any price. Hours of Work shows how many hours, days or weeks of your life it costs, with your result set over live 3D glass. Your pay never leaves your browser. Share a result and friends see your hours beside theirs. Free, no sign-up.
 
 **First comment** (post it yourself the moment the launch goes live):
 
@@ -57,7 +57,7 @@ On your phone **and** a laptop, using the live address:
 > • Type your take-home pay once (hour, day, week, month or year, in any currency)
 > • Type any price, and the answer rolls in as hours, days or weeks
 > • Your pay is saved only in your browser. No account, nothing sent to a server
-> • Share a result: your friend sees the hours from their own pay, never yours
+> • Share a result: your friend sees your hours, then theirs beside it. Never your pay
 >
 > It's the first of 10 small tools I'm launching this year. I'd love to hear: what's the purchase that surprised you most in hours?
 

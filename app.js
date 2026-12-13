@@ -10,7 +10,7 @@
     detail: $("detail"), detailEmpty: $("detailEmpty"), detailSentence: $("detailSentence"),
     eqPay: $("eqPay"), eqHours: $("eqHours"), eqRate: $("eqRate"), eqNote: $("eqNote"),
   };
-  const HINT = "Use take-home pay for the truest answer. It stays in this browser.";
+  const HINT = "Your pay stays in this browser. A shared link shows your hours, never your pay.";
   const KEY = "hours-of-work.pay";
   const num = (input) => parseFloat(input.value);
 
@@ -67,24 +67,36 @@
   if (!el.cur.value) el.cur.value = codes.includes("USD") ? "USD" : codes[0];
   el.savedChip.hidden = !(saved.pay > 0);
 
-  // A shared link carries only the item, price and currency (?item=..&price=..&cur=..#tool).
-  // Older links used the hash for these; both are read.
+  // A shared link carries the item, the price, its currency and the sharer's hours (?item=..&price=..&cur=..&h=..),
+  // never their pay. Older links without h still work: they show the price only. Older links used the hash.
   const params = new URLSearchParams(location.search.slice(1) || location.hash.slice(1));
-  const shared = { item: (params.get("item") || "").slice(0, 60), price: Number(params.get("price")), cur: params.get("cur") };
-  if (shared.price > 0 && codes.includes(shared.cur)) {
+  const shared = {
+    item: (params.get("item") || "").slice(0, 60), price: Number(params.get("price")), cur: params.get("cur"),
+    hours: Number(params.get("h")),
+  };
+  const fromFriend = shared.price > 0 && codes.includes(shared.cur);
+  const friendHours = fromFriend && shared.hours > 0 && shared.hours < 1e7 ? shared.hours : 0;
+  const what = fromFriend ? `${shared.item ? `“${shared.item}”` : "it"} (${money(shared.price, shared.cur)})` : "";
+  if (fromFriend) {
     el.item.value = shared.item;
-    const what = `${shared.item ? `“${shared.item}”` : "something"} for ${money(shared.price, shared.cur)}`;
     if (!(saved.pay > 0)) el.cur.value = shared.cur; // no pay saved yet: they're likely in the same country
-    if (el.cur.value === shared.cur) {
-      el.price.value = shared.price;
-      el.shared.textContent = saved.pay > 0
-        ? `Someone shared ${what}. Here's how long you'd work for it.`
-        : `Someone shared ${what}. Add your pay to see how long you'd work for it.`;
-    } else {
-      // shortcut: no exchange rates, so we ask for the price in their currency; add a rates API if people ask.
-      el.shared.textContent = `Someone shared ${what}. Type its price in ${el.cur.value} to see how long you'd work for it.`;
-    }
+    if (el.cur.value === shared.cur) el.price.value = shared.price;
     el.shared.hidden = false;
+  }
+  // The banner over the calculator: the friend's hours, and once there are some, the visitor's own beside them.
+  function sharedBanner(mine) {
+    if (!fromFriend) return;
+    const theirs = friendHours ? `Your friend works ${Calc.words(friendHours)} for ${what}.` : `Someone shared ${what}.`;
+    let next;
+    if (mine !== null) {
+      next = friendHours
+        ? `You'd work ${Calc.words(mine)}, ${mine > friendHours ? `${(mine / friendHours).toFixed(1)}× as long` : mine < friendHours ? `${(friendHours / mine).toFixed(1)}× less` : "exactly the same"}.`
+        : `Here's how long you'd work for it.`;
+    } else if (el.cur.value !== shared.cur) {
+      // shortcut: no exchange rates, so we ask for the price in their currency; add a rates API if people ask.
+      next = `Type its price in ${el.cur.value} to compare.`;
+    } else next = "Add your pay to compare.";
+    el.shared.textContent = `${theirs} ${next}`;
   }
 
   // The big number: each digit is a strip of 0-9 that rolls to its value, like an odometer.
@@ -172,6 +184,15 @@
     el.share.disabled = el.copy.disabled = el.saveImg.disabled = hours === null;
     drawEquation(r);
     el.detail.hidden = el.detailEmpty.hidden = false;
+    sharedBanner(hours);
+    if (hours === null && friendHours) {
+      el.result.hidden = false; el.empty.hidden = true; el.detail.hidden = true;
+      el.for.textContent = `Your friend works`;
+      setBig(Calc.parts(friendHours));
+      el.sub.textContent = r ? `for ${shared.item || "this"}. Type its price in ${el.cur.value} to compare.` : `for ${shared.item || "this"}. Add your pay to compare.`;
+      el.hint.textContent = r ? "Type the price in your currency to see your own hours." : "Fill in your pay to see your own hours.";
+      return;
+    }
     if (hours === null) {
       el.result.hidden = el.detail.hidden = true;
       el.empty.hidden = false;
@@ -205,9 +226,10 @@
     q.set("price", num(el.price));
     q.set("cur", el.cur.value);
     const hours = Calc.hoursFor(num(el.price), rate());
+    q.set("h", Math.round(hours * 1000) / 1000); // your hours, never your pay
     return {
       text: `${item || "This"} costs me ${Calc.words(hours)} of work. How long would you work for it?`,
-      url: `${location.origin === "null" ? location.href.split(/[?#]/)[0] : location.origin + location.pathname}?${q}#calc`,
+      url: `${location.origin === "null" ? location.href.split(/[?#]/)[0] : location.origin + location.pathname}?${q}`,
     };
   }
 

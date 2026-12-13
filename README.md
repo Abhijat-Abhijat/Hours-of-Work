@@ -47,11 +47,13 @@ Each square in the result grid represents a unit of work that scales with the pu
 
 ## Privacy
 
-Pay details are stored in `localStorage` on the current device. They are not sent to a server. A shared URL includes only the optional item name, price and currency:
+Pay details are stored in `localStorage` on the current device. They are not sent to a server. A shared URL includes the optional item name, the price, its currency and the sharer's hours (`h`), never the pay:
 
 ```text
-?item=New%20phone&price=1199&cur=USD#calc
+?item=New%20phone&price=1199&cur=USD&h=41.567
 ```
+
+Opened with no pay saved, the page shows the sharer's hours; with pay saved, the visitor's own hours with a comparison. Anyone with the price and the hours can work out the sharer's hourly rate; the page says so in its questions. Older links without `h` still work and show the price only.
 
 ## Development
 
