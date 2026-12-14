@@ -6,7 +6,7 @@ Work through the steps in order. Product Hunt's form limits change from time to 
 
 1. Make a free Cloudflare Pages account. Choose **Upload assets** and drag in this folder.
    - Leave out `render/` and `launch/`; visitors don't need them.
-2. Buy a short domain (about $10 a year) and connect it in Cloudflare.
+2. Done: the main address is https://hours-of-work.abhijat789.workers.dev/ (a GitHub Pages mirror stays at abhijat-abhijat.github.io/Hours-of-Work, its canonical pointing here). A paid domain can be added later in Cloudflare.
    - Ideas: `hoursofwork.app`, `costinhours.com`. Search them first.
 3. In `index.html`, make two changes:
    - Change `og:image` to the full address: `https://YOURDOMAIN/img/og.png`. Link previews on X, LinkedIn and WhatsApp ignore relative paths.
