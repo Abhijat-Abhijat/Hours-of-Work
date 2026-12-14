@@ -195,6 +195,12 @@ p { margin: 0; text-wrap: pretty; }
 .footer__top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: end; gap: var(--space-5); }
 .footer__top h2 { font-size: clamp(32px, 3.6vw, 52px); max-width: 16ch; }
 .footer__word { margin: var(--space-9) 0 var(--space-6); font-size: clamp(44px, 12.6vw, 190px); font-weight: 500; font-stretch: var(--wide); letter-spacing: -0.055em; line-height: .85; white-space: nowrap; }
+.footer__badge { margin-bottom: var(--space-5); }
+.ph-badge { display: inline-block; border-radius: 10px; transition: transform .2s var(--ease-out); }
+.ph-badge:hover { transform: translateY(-2px); }
+.ph-badge img { display: block; width: 250px; height: 54px; }
+.ph-badge img.for-dark, :root[data-theme="dark"] .ph-badge img.for-light { display: none; }
+:root[data-theme="dark"] .ph-badge img.for-dark { display: block; }
 .footer__legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-3); font-size: var(--text-small); color: var(--color-text-muted); border-top: 1px solid var(--color-line-strong); padding-top: var(--space-5); }
 .footer__legal nav { display: flex; gap: var(--space-5); }
 .footer__legal a { text-decoration: none; }
